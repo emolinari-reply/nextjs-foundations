@@ -1,50 +1,43 @@
-import { fetchPostBySlug, fetchPosts } from '@repo/api/blog';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+// Demonstrates notFound() routing to the nearest not-found.tsx
  
-export async function generateStaticParams() {
-  const posts = await fetchPosts(10); // Pre-render top 10 posts
-  
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
-type Props = {
-  params: Promise<{ slug: string }>;
+import { notFound } from "next/navigation";
+import Link from "next/link";
+ 
+// Simulated posts database
+const posts: Record<string, { title: string; content: string }> = {
+  "hello-world": {
+    title: "Hello World",
+    content: "This is the first post. Welcome to the blog!",
+  },
+  "nextjs-tips": {
+    title: "Next.js Tips",
+    content: "Here are some tips for building with Next.js...",
+  },
 };
  
-export default async function PostPage({ params }: Props) {
-  const { slug } = await params;
-  const post = await fetchPostBySlug(slug);
+// In Next.js 16, params is a Promise that must be awaited
+export default async function PostPage(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  const params = await props.params;
+  const post = posts[params.slug];
  
+  // If post doesn't exist, trigger 404
+  // notFound() throws - don't wrap in try/catch or it won't work
   if (!post) {
     notFound();
   }
  
   return (
-    <main className="flex flex-col gap-6">
-      <Link href="/" className="text-sm text-blue-600 hover:underline">
+    <main className="mx-auto max-w-2xl p-8">
+      <Link
+        href="/posts"
+        className="mb-4 inline-block text-blue-600 hover:underline"
+      >
         ← Back to posts
       </Link>
- 
-      <article className="flex flex-col gap-4">
-        <header className="flex flex-col gap-2">
-          <h1 className="font-bold text-4xl">{post.title}</h1>
-          <p className="text-sm text-gray-500">
-            {post.category} · {post.readingTime} min read
-          </p>
-          <p className="text-sm text-gray-500">By {post.author.name}</p>
-        </header>
- 
-        <div className="prose max-w-none">
-          {post.content.split('\n\n').map((paragraph, i) => (
-            <p key={i} className="mb-4">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </article>
+      <h1 className="mb-4 font-bold text-3xl">{post.title}</h1>
+      <p className="text-gray-600">{post.content}</p>
     </main>
   );
 }
