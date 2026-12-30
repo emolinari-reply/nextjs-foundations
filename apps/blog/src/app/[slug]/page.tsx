@@ -1,43 +1,30 @@
-// Demonstrates notFound() routing to the nearest not-found.tsx
+import { notFound } from 'next/navigation'
  
-import { notFound } from "next/navigation";
-import Link from "next/link";
+type Props = {
+  params: Promise<{ slug: string }>
+}
  
-// Simulated posts database
-const posts: Record<string, { title: string; content: string }> = {
-  "hello-world": {
-    title: "Hello World",
-    content: "This is the first post. Welcome to the blog!",
-  },
-  "nextjs-tips": {
-    title: "Next.js Tips",
-    content: "Here are some tips for building with Next.js...",
-  },
-};
+// Mock data fetcher
+async function getPost(slug: string) {
+  const posts: Record<string, { title: string; content: string }> = {
+    'hello-world': { title: 'Hello World', content: 'Welcome to our blog!' },
+    'nextjs-routing': { title: 'Next.js Routing', content: 'Learn about App Router.' },
+  }
+  return posts[slug] || null
+}
  
-// In Next.js 16, params is a Promise that must be awaited
-export default async function PostPage(props: {
-  params: Promise<{ slug: string }>;
-}) {
-  const params = await props.params;
-  const post = posts[params.slug];
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params
+  const post = await getPost(slug)
  
-  // If post doesn't exist, trigger 404
-  // notFound() throws - don't wrap in try/catch or it won't work
   if (!post) {
-    notFound();
+    notFound()
   }
  
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <Link
-        href="/posts"
-        className="mb-4 inline-block text-blue-600 hover:underline"
-      >
-        ← Back to posts
-      </Link>
-      <h1 className="mb-4 font-bold text-3xl">{post.title}</h1>
+    <article className="mx-auto max-w-2xl p-6">
+      <h1 className="mb-4 text-3xl font-bold">{post.title}</h1>
       <p className="text-gray-600">{post.content}</p>
-    </main>
-  );
+    </article>
+  )
 }
