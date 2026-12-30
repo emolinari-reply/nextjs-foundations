@@ -35,3 +35,12 @@ Queste note descrivono lo stato del repository fino alla lezione Core Web Vitals
 3. In DevTools osserva LCP, INP e CLS; esegui Lighthouse e annota condizioni e valori prima di confrontare le ottimizzazioni.
 4. Pubblica una preview quando le modifiche sono pronte e controlla i dati reali in Vercel Speed Insights. Le metriche sul campo richiedono visite e tempo di raccolta.
 5. Procedi con Polish & Presentation: revisione sicurezza, query, script di terze parti e immagini avanzate.
+
+## Third-Party Scripts
+
+- Google Analytics: integrazione Next.js `GoogleAnalytics`, caricata dopo l'idratazione solo se `NEXT_PUBLIC_GA_ID` è impostata. L'ID di misurazione è pubblico; non inserire credenziali o chiavi segrete con il prefisso `NEXT_PUBLIC_`.
+- Vercel Analytics: componente `@vercel/analytics/next`, misurazione delle visite; carica il proprio script lato client tramite l'integrazione Vercel.
+- Vercel Speed Insights: componente `@vercel/speed-insights/next`, misura la performance sul campo; carica il proprio script lato client tramite l'integrazione Vercel.
+- Web Vitals personalizzati: codice locale in `instrumentation-client.ts`; invia le metriche all'endpoint locale `/api/analytics/vitals`, che attualmente le scrive nei log.
+- Per abilitare Google Analytics, imposta `NEXT_PUBLIC_GA_ID` nel file locale `.env.local` e nelle variabili dell'ambiente Vercel interessato, quindi ricostruisci l'app. Senza ID non viene caricato lo script Google.
+- Confronto TBT: esegui almeno tre misure Lighthouse prima e dopo, con stesse condizioni, e registra la mediana. Nessuna misurazione è stata ancora registrata. Monitora l'INP reale con Vercel Speed Insights dopo il deploy e verifica gli eventi Google in DebugView, senza duplicati.
