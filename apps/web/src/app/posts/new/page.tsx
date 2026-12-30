@@ -4,6 +4,7 @@ export default function NewPostPage() {
   return (
     <main className="mx-auto max-w-2xl p-8">
       <h1 className="mb-6 font-bold text-2xl">Create New Post</h1>
+      <p className="mb-4 text-sm text-gray-600">Demo only: post creation requires a configured database.</p>
  
       <form action={createPost} className="space-y-4">
         <div>
@@ -34,6 +35,7 @@ export default function NewPostPage() {
  
         <button
           type="submit"
+          disabled
           className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
           Create Post

@@ -21,7 +21,7 @@ type FormState = {
 }
  
 export async function submitContactForm(
-  prevState: FormState,
+  _prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
   // Extract form data
@@ -46,15 +46,13 @@ export async function submitContactForm(
     // In production: await db.contacts.create(validatedFields.data)
     // In production: await sendEmail(validatedFields.data)
  
-    // biome-ignore lint/suspicious/noConsole: Demo logging for development
-    console.log('Contact form submitted:', validatedFields.data)
+    // This demonstration validates input but does not send or store it.
  
     return {
       success: true,
-      message: 'Message sent successfully!',
+      message: 'Demo validated successfully. No message was sent.',
     }
   } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: Error logging for debugging
     console.error('Contact form error:', error)
     return {
       message: 'Failed to send message. Please try again.',

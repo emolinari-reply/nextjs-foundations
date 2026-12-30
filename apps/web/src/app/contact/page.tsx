@@ -9,7 +9,7 @@ const initialState = {
 }
  
 export default function ContactPage() {
-  const [state, formAction, pending] = useActionState(
+  const [state, formAction] = useActionState(
     submitContactForm,
     initialState
   )
@@ -17,6 +17,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-md p-6">
       <h1 className="mb-4 text-2xl font-bold">Contact Us</h1>
+      <p className="mb-4 text-sm text-gray-600">Demo: the form validates input but does not send a message.</p>
  
       <form action={formAction} className="space-y-4">
         {/* Name field */}

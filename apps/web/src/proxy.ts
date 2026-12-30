@@ -1,7 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
  
 export function proxy(request: NextRequest) {
-  // biome-ignore lint/suspicious/noConsole: Intentional for request logging demonstration
   console.log(`[Proxy] ${request.method} ${request.nextUrl.pathname}`)
  
   // Create a request headers object with additional headers

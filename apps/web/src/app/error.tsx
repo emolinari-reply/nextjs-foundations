@@ -14,7 +14,6 @@ export default function ErrorBoundary({
   retry: () => void;
 }) {
   useEffect(() => {
-    // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
     console.error("Root error boundary caught:", error);
   }, [error]);
  

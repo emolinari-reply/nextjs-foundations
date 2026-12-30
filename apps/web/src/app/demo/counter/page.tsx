@@ -5,6 +5,7 @@ import { Counter } from '@/components/counter'
  
 // Simulated server-side data
 async function getServerTimestamp(): Promise<string> {
+  'use cache'
   // This runs ONLY on the server
   return new Date().toISOString()
 }

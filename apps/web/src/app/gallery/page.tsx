@@ -27,8 +27,8 @@ export default function GalleryPage() {
  
       {/* Gallery grid with responsive images */}
       <div className="grid grid-cols-2 gap-4">
-        {images.map((image, i) => (
-          <div key={i} className="relative aspect-[4/3]">
+        {images.map((image) => (
+          <div key={image.src} className="relative aspect-[4/3]">
             <Image
               src={image.src}
               alt={image.alt}

@@ -1,4 +1,9 @@
-import { faker } from '@faker-js/faker';
+import { Faker, base, en } from '@faker-js/faker';
+
+// Keep mock posts stable across builds and server instances.
+const faker = new Faker({ locale: [en, base] });
+faker.seed(42);
+faker.setDefaultRefDate('2026-01-01T00:00:00.000Z');
 
 // Type definitions
 export type BlogPost = {
@@ -38,7 +43,7 @@ const CATEGORIES = [
 // Generate a single blog post
 const generateBlogPost = (overrides?: Partial<BlogPost>): BlogPost => {
   const title = faker.lorem.sentence({ min: 3, max: 8 });
-  const slug = faker.helpers.slugify(title).toLowerCase();
+  const slug = faker.helpers.slugify(title).toLowerCase().replace(/[^a-z0-9-]/g, '');
   const content = faker.lorem.paragraphs({ min: 8, max: 15 }, '\n\n');
   const wordCount = content.split(' ').length;
   const readingTime = Math.ceil(wordCount / 200); // Assuming 200 words per minute
@@ -153,12 +158,7 @@ export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   const allPosts = getAllPosts();
   const post = allPosts.find((p) => p.slug === slug);
 
-  // If not found, generate a new post with the given slug
-  if (!post) {
-    return generateBlogPost({ slug });
-  }
-
-  return post;
+  return post ?? null;
 }
 
 /**

@@ -23,7 +23,6 @@ async function fetchDashboardData() {
   // Log failures for monitoring (add biome-ignore if using console.log)
   results.forEach((result, index) => {
     if (result.status === "rejected") {
-      // biome-ignore lint/suspicious/noConsole: monitoring
       console.error(`Fetch ${index} failed:`, result.reason);
     }
   });

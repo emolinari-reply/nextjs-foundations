@@ -3,7 +3,7 @@ export function ServerEnvDisplay() {
     <div className="border p-4 rounded">
       <h3 className="font-bold">Server Component Env Access</h3>
       <p>Public: {process.env.NEXT_PUBLIC_APP_NAME}</p>
-      <p>Server-only: {process.env.INTERNAL_CONFIG}</p>
+      <p>Server-only configuration: {process.env.INTERNAL_CONFIG ? "set on server" : "not set"}</p>
     </div>
   );
 }
