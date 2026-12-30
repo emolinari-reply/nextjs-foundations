@@ -10,7 +10,7 @@ import {
   DialogRoot,
   DialogTitle,
   DialogTrigger,
-} from '@repo/ui/components/dialog'
+} from '@/components/dialog'
  
 // Simulated server data
 async function getTermsContent(): Promise<string> {

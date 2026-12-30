@@ -1,3 +1,5 @@
+import { fetchPosts, fetchStats, fetchUser } from "../data-demo/data";
+
 async function fetchDashboardData() {
   const results = await Promise.allSettled([
     fetchUser(),
@@ -27,4 +29,16 @@ async function fetchDashboardData() {
   });
  
   return { user, posts, stats };
+}
+export default async function DashboardPage() {
+  const { user, posts, stats } = await fetchDashboardData();
+  return (
+    <main className="space-y-4 p-8">
+      <h1 className="text-3xl font-bold">Dashboard</h1>
+      <p>Welcome, {user.name}.</p>
+      <p>Views: {stats.views} · Likes: {stats.likes}</p>
+      <h2 className="text-xl font-semibold">Posts</h2>
+      <ul>{posts.map((post) => <li key={post.id}>{post.title}</li>)}</ul>
+    </main>
+  );
 }
